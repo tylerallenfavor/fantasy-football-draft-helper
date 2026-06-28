@@ -10,4 +10,9 @@ interface PlayerProjectionRepository : JpaRepository<PlayerProjection, UUID> {
         season: Int,
         source: String,
     ): PlayerProjection?
+
+    fun findByPlayerIdInAndSeasonAndWeekIsNull(
+        playerIds: Collection<UUID>,
+        season: Int,
+    ): List<PlayerProjection>
 }
