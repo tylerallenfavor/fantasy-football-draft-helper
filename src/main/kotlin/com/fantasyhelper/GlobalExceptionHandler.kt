@@ -14,4 +14,10 @@ class GlobalExceptionHandler {
     @ResponseBody
     fun handleNotFound(ex: NoSuchElementException): Map<String, String?> =
         mapOf("error" to ex.message)
+
+    @ExceptionHandler(IllegalStateException::class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ResponseBody
+    fun handleConflict(ex: IllegalStateException): Map<String, String?> =
+        mapOf("error" to ex.message)
 }

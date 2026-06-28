@@ -8,4 +8,6 @@ interface DraftRepository : JpaRepository<Draft, UUID> {
     fun findByExternalDraftId(externalDraftId: String): Draft?
 
     fun findByLeagueId(leagueId: UUID): Draft?
+
+    fun findAllByStatus(status: String): List<Draft>
 }

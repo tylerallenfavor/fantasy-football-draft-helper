@@ -11,6 +11,8 @@ interface PlayerRepository : JpaRepository<Player, UUID> {
 
     fun findBySleeperIdIn(sleeperIds: Collection<String>): List<Player>
 
+    fun findByPositionIn(positions: Collection<String>): List<Player>
+
     @Query("""
         SELECT p FROM Player p
         WHERE (:position IS NULL OR p.position = :position)

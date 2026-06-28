@@ -38,4 +38,13 @@ class SleeperLeagueClient(private val sleeperRestClient: RestClient) {
             .body(SleeperDraftDto::class.java)
             ?: throw IllegalArgumentException("Sleeper draft '$draftId' not found")
     }
+
+    fun fetchDraftPicks(draftId: String): List<SleeperDraftPickDto> {
+        log.debug("Fetching picks for Sleeper draft: {}", draftId)
+        return sleeperRestClient.get()
+            .uri("/draft/$draftId/picks")
+            .retrieve()
+            .body(object : ParameterizedTypeReference<List<SleeperDraftPickDto>>() {})
+            ?: emptyList()
+    }
 }
