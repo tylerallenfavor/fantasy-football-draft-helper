@@ -37,9 +37,21 @@ class LeagueController(
     @GetMapping("/{id}/draft")
     fun getDraft(@PathVariable id: UUID): DraftResponse =
         DraftResponse.from(leagueService.findDraftByLeague(id))
+
+    @GetMapping("/resolve-user")
+    fun resolveUser(@RequestParam username: String): SleeperUserResponse {
+        val user = leagueService.resolveSleeperUser(username)
+        return SleeperUserResponse(userId = user.userId, username = user.username, displayName = user.displayName)
+    }
 }
 
 data class SyncLeaguesRequest(
     val username: String,
     val season: Int? = null,
+)
+
+data class SleeperUserResponse(
+    val userId: String,
+    val username: String?,
+    val displayName: String?,
 )

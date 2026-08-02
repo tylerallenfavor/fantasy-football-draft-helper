@@ -59,6 +59,33 @@ DB_PASSWORD=postgres
 ./gradlew test
 ```
 
+### Frontend (Draft Room UI)
+
+A Vite + React + TypeScript SPA in `frontend/` provides a basic live draft assistant: top-pick
+recommendations, a filterable/searchable big board of available players, your roster by slot, and
+a live pick feed — updated in real time over the `/ws` STOMP endpoint.
+
+```bash
+cd frontend
+npm install
+cp .env.example .env   # points VITE_API_BASE_URL at the backend, defaults to localhost:8080
+npm run dev
+```
+
+The UI starts on `http://localhost:5173` and expects the backend running on `http://localhost:8080`
+(CORS is preconfigured for this origin via `CORS_ALLOWED_ORIGINS`, see `application.yml`).
+
+### Full stack via Docker Compose
+
+```bash
+cp .env.example .env   # set a real POSTGRES_PASSWORD
+docker compose up -d --build
+```
+
+Starts Postgres, the backend, and an nginx-served frontend (reverse-proxying `/api` and `/ws` to
+the backend) — reachable at `http://localhost`. See [DEPLOY.md](DEPLOY.md) for running this on a
+Proxmox LXC/VM.
+
 Tests spin up a real PostgreSQL container via Testcontainers — no manual setup needed.
 
 ---
@@ -96,6 +123,7 @@ All endpoints are prefixed with `/api/v1`.
 | `GET` | `/leagues` | List imported leagues (query param: `season`) |
 | `GET` | `/leagues/{id}` | Get league details |
 | `GET` | `/leagues/{id}/draft` | Get the draft associated with a league |
+| `GET` | `/leagues/resolve-user?username=` | Resolve a Sleeper username to its numeric `userId` (needed to start draft monitoring) |
 
 **Sync request body:**
 ```json

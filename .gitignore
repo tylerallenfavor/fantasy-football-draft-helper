@@ -8,3 +8,5 @@ build/
 *.iml
 out/
 .DS_Store
+.env
+.env.local

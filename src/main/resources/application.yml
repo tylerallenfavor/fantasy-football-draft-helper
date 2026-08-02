@@ -17,6 +17,10 @@ sleeper:
   api:
     base-url: https://api.sleeper.app/v1
 
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
 logging:
   level:
     com.fantasyhelper: INFO

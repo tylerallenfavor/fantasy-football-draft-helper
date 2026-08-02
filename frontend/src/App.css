@@ -1,0 +1,390 @@
+/* Setup page */
+
+.setup-page {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.setup-card h1 {
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.setup-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+
+.league-list {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.league-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+}
+
+.league-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.league-name {
+  font-weight: 600;
+}
+
+.league-meta {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+/* Draft room shell */
+
+.draft-room {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.draft-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.draft-header h1 {
+  font-size: 1.2rem;
+  display: inline-block;
+  margin: 0 0.75rem 0 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  padding: 0;
+  margin-right: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.draft-status {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-transform: capitalize;
+}
+
+.ws-dot::before {
+  content: "●";
+  color: var(--danger);
+  margin-right: 0.3rem;
+}
+
+.ws-dot.connected::before {
+  color: var(--accent);
+}
+
+.draft-header-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.draft-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 360px 1fr 300px;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+.draft-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.empty-state {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+}
+
+/* Position badges */
+
+.position-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  color: #06140c;
+}
+
+.pos-QB { background: var(--pos-qb); }
+.pos-RB { background: var(--pos-rb); }
+.pos-WR { background: var(--pos-wr); }
+.pos-TE { background: var(--pos-te); }
+.pos-K { background: var(--pos-k); }
+.pos-DEF { background: var(--pos-def); }
+
+/* Recommendations panel */
+
+.recommendation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.recommendation-card {
+  display: flex;
+  gap: 0.6rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+
+.rec-rank {
+  font-weight: 700;
+  color: var(--accent);
+  width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.rec-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.rec-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.rec-name {
+  font-weight: 600;
+}
+
+.rec-team {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+.rec-score {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.rec-breakdown {
+  display: flex;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  margin-top: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.rec-reasoning {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* Big board */
+
+.big-board-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.big-board-controls {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 160px;
+}
+
+.position-filters {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.chip {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+}
+
+.chip-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06140c;
+  font-weight: 600;
+}
+
+.big-board-table-wrap {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.big-board-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.big-board-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.big-board-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Roster panel */
+
+.roster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.roster-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.roster-slot.filled {
+  border-color: var(--accent-dim);
+}
+
+.roster-slot-label {
+  width: 2.6rem;
+  flex-shrink: 0;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.roster-player-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roster-empty {
+  color: var(--text-dim);
+}
+
+/* Pick feed */
+
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pick-row.you {
+  color: var(--accent);
+}
+
+.pick-number {
+  color: var(--text-dim);
+  width: 2rem;
+  flex-shrink: 0;
+}
+
+.pick-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-you-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent);
+}

@@ -95,6 +95,8 @@ class LeagueService(
         }
     }
 
+    fun resolveSleeperUser(username: String) = sleeperLeagueClient.fetchUser(username)
+
     fun findAll(season: Int?, pageable: Pageable): Page<League> =
         if (season != null) leagueRepository.findBySeason(season, pageable)
         else leagueRepository.findAll(pageable)
